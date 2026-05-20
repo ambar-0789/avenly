@@ -1,173 +1,191 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import * as faceapi from "face-api.js";
 
 const EmotionDetector = () => {
 
-  const videoRef = useRef(null);
+  const videoRef = useRef();
 
-  const [emotion, setEmotion] = useState(
-    "Loading AI models..."
-  );
+  const [emotion, setEmotion] =
+    useState("Loading AI models...");
 
-  const streamRef = useRef(null);
+  const [distraction, setDistraction] =
+    useState("Focused");
 
- useEffect(() => {
+  const [faceVisible, setFaceVisible] =
+    useState(true);
 
-  let detectionInterval;
+  const intervalRef = useRef(null);
 
-  const initialize = async () => {
+  useEffect(() => {
 
-    await loadModels();
+    startVideo();
+    loadModels();
 
-    await startVideo();
+    const handleVisibility = () => {
 
-    detectionInterval = detectEmotion();
-  };
+      if (document.hidden) {
+        stopCamera();
+      } else {
+        startVideo();
+      }
+    };
 
-  initialize();
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibility
+    );
 
-  const handleVisibilityChange = async () => {
+    return () => {
 
-    if (document.hidden) {
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibility
+      );
 
       stopCamera();
 
-    } else {
-
-      await startVideo();
-    }
-  };
-
-  document.addEventListener(
-    "visibilitychange",
-    handleVisibilityChange
-  );
-
-  return () => {
-
-    document.removeEventListener(
-      "visibilitychange",
-      handleVisibilityChange
-    );
-
-    stopCamera();
-
-    if (detectionInterval) {
-      clearInterval(detectionInterval);
-    }
-  };
-
-}, []); 
-
-  const startVideo = async () => {
-
-    try {
-
-      const stream =
-        await navigator.mediaDevices.getUserMedia({
-          video: true,
-        });
-
-      streamRef.current = stream;
-
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
       }
+    };
 
-    } catch (err) {
+  }, []);
 
-      console.error("Camera Error:", err);
+  const startVideo = () => {
 
-      setEmotion("Camera access denied");
-    }
+    navigator.mediaDevices
+      .getUserMedia({ video: true })
+
+      .then((stream) => {
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      })
+
+      .catch((err) => {
+
+        console.error(
+          "Camera Error:",
+          err
+        );
+
+        setEmotion(
+          "Camera access denied"
+        );
+      });
   };
 
   const stopCamera = () => {
 
-    if (streamRef.current) {
+    if (
+      videoRef.current &&
+      videoRef.current.srcObject
+    ) {
 
-      streamRef.current
-        .getTracks()
-        .forEach((track) => track.stop());
+      const tracks =
+        videoRef.current.srcObject.getTracks();
 
-      streamRef.current = null;
+      tracks.forEach((track) =>
+        track.stop()
+      );
     }
   };
 
   const loadModels = async () => {
 
-    try {
+    const MODEL_URL = "/models";
 
-      const MODEL_URL = "/models";
+    await faceapi.nets
+      .tinyFaceDetector
+      .loadFromUri(MODEL_URL);
 
-      await faceapi.nets.tinyFaceDetector.loadFromUri(
-        MODEL_URL
-      );
+    await faceapi.nets
+      .faceExpressionNet
+      .loadFromUri(MODEL_URL);
 
-      await faceapi.nets.faceExpressionNet.loadFromUri(
-        MODEL_URL
-      );
+    setEmotion("Models Loaded");
 
-      setEmotion("Models Loaded");
-
-      await startVideo();
-
-      detectEmotion();
-
-    } catch (error) {
-
-      console.error(error);
-
-      setEmotion("Model loading failed");
-    }
+    detectEmotion();
   };
 
   const detectEmotion = () => {
 
-  return setInterval(async () => {
+    intervalRef.current = setInterval(
+      async () => {
 
-      if (
-        !videoRef.current ||
-        document.hidden
-      )
-        return;
+        if (!videoRef.current) return;
 
-      const detections = await faceapi
-        .detectSingleFace(
-          videoRef.current,
-          new faceapi.TinyFaceDetectorOptions()
-        )
-        .withFaceExpressions();
+        const detections =
+          await faceapi
+            .detectSingleFace(
+              videoRef.current,
+              new faceapi.TinyFaceDetectorOptions()
+            )
+            .withFaceExpressions();
 
-      if (
-        detections &&
-        detections.expressions
-      ) {
+        if (
+          detections &&
+          detections.expressions
+        ) {
 
-        const expressions =
-          detections.expressions;
+          setFaceVisible(true);
 
-        const maxValue = Math.max(
-          ...Object.values(expressions)
-        );
+          const expressions =
+            detections.expressions;
 
-        const detectedEmotion =
-          Object.keys(expressions).find(
-            (item) =>
-              expressions[item] === maxValue
+          const maxValue =
+            Math.max(
+              ...Object.values(expressions)
+            );
+
+          const detectedEmotion =
+            Object.keys(expressions).find(
+              (item) =>
+                expressions[item] ===
+                maxValue
+            );
+
+          setEmotion(detectedEmotion);
+
+          if (
+            detectedEmotion === "sad" ||
+            detectedEmotion === "angry" ||
+            detectedEmotion === "fearful"
+          ) {
+
+            setDistraction(
+              "Possible Distraction Detected"
+            );
+
+          } else {
+
+            setDistraction("Focused");
+          }
+
+        } else {
+
+          setFaceVisible(false);
+
+          setDistraction(
+            "No Face Detected"
           );
+        }
 
-        setEmotion(detectedEmotion);
-      }
-
-    }, 1000);
+      },
+      1500
+    );
   };
 
   return (
     <div
       style={{
-        background: "#fff",
+        background: "white",
         padding: "20px",
         borderRadius: "20px",
         marginTop: "20px",
@@ -175,27 +193,30 @@ const EmotionDetector = () => {
           "0 4px 15px rgba(0,0,0,0.08)",
       }}
     >
+
       <h2
         style={{
           color: "#ff4fa3",
           marginBottom: "15px",
         }}
       >
-        Live Emotion Detection
+        AI Attention Monitoring
       </h2>
 
       <video
         ref={videoRef}
         autoPlay
         muted
-        playsInline
         width="320"
         height="240"
         style={{
           borderRadius: "15px",
           width: "100%",
           maxWidth: "320px",
-          background: "#f5f5f5",
+          border:
+            faceVisible
+              ? "3px solid #4ade80"
+              : "3px solid #ef4444",
         }}
       />
 
@@ -206,6 +227,7 @@ const EmotionDetector = () => {
         }}
       >
         Current Emotion:
+
         <span
           style={{
             color: "#ff4fa3",
@@ -216,6 +238,25 @@ const EmotionDetector = () => {
           {emotion}
         </span>
       </h3>
+
+      <div
+        style={{
+          marginTop: "15px",
+          padding: "12px",
+          borderRadius: "12px",
+          background:
+            distraction === "Focused"
+              ? "#dcfce7"
+              : "#fee2e2",
+          color:
+            distraction === "Focused"
+              ? "#166534"
+              : "#991b1b",
+          fontWeight: "600",
+        }}
+      >
+        {distraction}
+      </div>
     </div>
   );
 };

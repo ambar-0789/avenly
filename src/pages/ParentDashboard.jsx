@@ -1,3 +1,4 @@
+import AIRecommendations from "../components/AIRecommendations";
 import ParentAnalytics from "../components/ParentAnalytics";
 import {
   Brain,
@@ -167,6 +168,7 @@ export default function ParentDashboard() {
           </button>
         </div>
 <ParentAnalytics />
+<AIRecommendations />
       </div>
     </div>
   );

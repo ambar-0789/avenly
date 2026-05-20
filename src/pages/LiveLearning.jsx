@@ -1,3 +1,4 @@
+import VoiceTutor from "../components/VoiceTutor";
 import AttentionScore from "../components/AttentionScore";
 import EmotionDetector from "../components/EmotionDetector";
 import { useEffect, useState } from "react"
@@ -12,6 +13,11 @@ export default function LiveLearning() {
   const [idleTime, setIdleTime] = useState(0)
   const [attentionScore, setAttentionScore] =
   useState(85);
+  const [aiSuggestion, setAiSuggestion] =
+  useState("");
+
+const [uiMode, setUiMode] =
+  useState("normal");
 
   const [adaptation, setAdaptation] = useState({
     message: "Learning Normally",
@@ -45,6 +51,30 @@ if (quizScore < 50) score -= 15;
 if (score < 0) score = 0;
 
 setAttentionScore(score);
+if (score >= 80) {
+
+  setUiMode("focused");
+
+  setAiSuggestion(
+    "Great focus level. Keep going!"
+  );
+
+} else if (score >= 50) {
+
+  setUiMode("normal");
+
+  setAiSuggestion(
+    "You're doing well. Stay engaged."
+  );
+
+} else {
+
+  setUiMode("calm");
+
+  setAiSuggestion(
+    "You seem distracted. Consider taking a short sensory break."
+  );
+}
 
     socket.emit("student-activity", {
   idleTime,
@@ -100,7 +130,12 @@ const simulateReReading = () => {
       onMouseMove={handleActivity}
       onScroll={handleScroll}
       style={{
-        background: adaptation.background,
+        background:
+  uiMode === "focused"
+    ? "linear-gradient(135deg,#fdf2f8,#f3e8ff)"
+    : uiMode === "calm"
+    ? "#f8fafc"
+    : adaptation.background,
         minHeight: "100vh",
         padding: "40px",
         transition: "0.5s"
@@ -110,7 +145,10 @@ const simulateReReading = () => {
 
         <h1
             style={{
-                fontSize: adaptation.fontSize,
+                fontSize:
+  uiMode === "calm"
+    ? "24px"
+    : adaptation.fontSize,
                 marginBottom: "20px"
        }}
     >
@@ -118,6 +156,36 @@ const simulateReReading = () => {
       </h1>
 
       <h2>{adaptation.message}</h2>
+      <div
+  style={{
+    background: "white",
+    padding: "18px",
+    borderRadius: "18px",
+    marginTop: "20px",
+    marginBottom: "20px",
+    boxShadow:
+      "0 4px 15px rgba(0,0,0,0.08)",
+    maxWidth: "500px",
+  }}
+>
+  <h3
+    style={{
+      color: "#ff4fa3",
+      marginBottom: "10px",
+    }}
+  >
+    AI Learning Recommendation
+  </h3>
+
+  <p
+    style={{
+      color: "#555",
+      lineHeight: "1.6",
+    }}
+  >
+    {aiSuggestion}
+  </p>
+</div>
 
 <div style={{ marginTop: "30px", marginBottom: "30px" }}>
   <EmotionDetector />
@@ -156,7 +224,7 @@ const simulateReReading = () => {
   <AttentionScore
   score={attentionScore}
 />
-
+<VoiceTutor />
 </div>
   )
 }
