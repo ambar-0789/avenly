@@ -1,3 +1,4 @@
+import EmotionDetector from "../components/EmotionDetector";
 import { useEffect, useState } from "react"
 import socket from "../socket"
 
@@ -99,6 +100,10 @@ const simulateReReading = () => {
       </h1>
 
       <h2>{adaptation.message}</h2>
+
+<div style={{ marginTop: "30px", marginBottom: "30px" }}>
+  <EmotionDetector />
+</div>
 
       <p>Idle Time: {idleTime} seconds</p>
 

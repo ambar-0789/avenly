@@ -11,10 +11,11 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.0",
     "@vitejs/plugin-react": "^6.0.2",
-    "typescript": "~6.0.2",
+    "typescript": "^6.0.3",
     "vite": "^8.0.10"
   },
   "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
     "face-api.js": "^0.22.2",
     "framer-motion": "^12.39.0",
     "lucide-react": "^1.16.0",
