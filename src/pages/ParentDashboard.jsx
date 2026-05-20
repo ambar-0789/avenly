@@ -1,3 +1,4 @@
+import ParentAnalytics from "../components/ParentAnalytics";
 import {
   Brain,
   Clock3,
@@ -165,7 +166,7 @@ export default function ParentDashboard() {
             View All
           </button>
         </div>
-
+<ParentAnalytics />
       </div>
     </div>
   );
