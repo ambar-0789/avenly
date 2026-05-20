@@ -1,3 +1,4 @@
+import AttentionScore from "../components/AttentionScore";
 import EmotionDetector from "../components/EmotionDetector";
 import { useEffect, useState } from "react"
 import socket from "../socket"
@@ -9,6 +10,8 @@ export default function LiveLearning() {
   const [fastScroll, setFastScroll] = useState(false)
   const [reReading, setReReading] = useState(false)
   const [idleTime, setIdleTime] = useState(0)
+  const [attentionScore, setAttentionScore] =
+  useState(85);
 
   const [adaptation, setAdaptation] = useState({
     message: "Learning Normally",
@@ -27,6 +30,21 @@ export default function LiveLearning() {
   }, [])
 
   useEffect(() => {
+    let score = 100;
+
+score -= idleTime * 2;
+
+score -= wrongAnswers * 5;
+
+if (fastScroll) score -= 10;
+
+if (reReading) score -= 5;
+
+if (quizScore < 50) score -= 15;
+
+if (score < 0) score = 0;
+
+setAttentionScore(score);
 
     socket.emit("student-activity", {
   idleTime,
@@ -135,6 +153,9 @@ const simulateReReading = () => {
   >
     Simulate Re-reading
   </button>
+  <AttentionScore
+  score={attentionScore}
+/>
 
 </div>
   )
