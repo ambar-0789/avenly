@@ -4,7 +4,7 @@ import React from "react";
 function HomeScreen({ startQuiz, goLearn }) {
   return (
     <main className="content-card">
-      <h1>Welcome to Mathematics Quiz </h1>
+      <h1>Welcome to Science Quiz </h1>
       <br></br>
       <p>Learn in a fun and simple way.</p>
 
