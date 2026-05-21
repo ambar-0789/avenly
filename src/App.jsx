@@ -1,3 +1,4 @@
+import TeacherMonitoringDashboard from "./pages/TeacherMonitoringDashboard";
 import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Landing from './pages/Landing'
@@ -37,6 +38,10 @@ export default function App() {
         element={<StudentDashboard />}
       />
       <Route path="/parent-dashboard" element={<ParentDashboard />} />
+      <Route
+  path="/teacher-monitor"
+  element={<TeacherMonitoringDashboard />}
+/>
 
       {/* FALLBACK */}
       <Route path="*" element={<Navigate to="/" replace />} />
