@@ -1,3 +1,6 @@
+import AdaptiveDifficulty from "../components/AdaptiveDifficulty";
+import ChatTutor from "../components/ChatTutor";
+import LiveStatusBadge from "../components/LiveStatusBadge";
 import VoiceTutor from "../components/VoiceTutor";
 import AttentionScore from "../components/AttentionScore";
 import EmotionDetector from "../components/EmotionDetector";
@@ -156,6 +159,12 @@ const simulateReReading = () => {
       </h1>
 
       <h2>{adaptation.message}</h2>
+      <LiveStatusBadge
+  attention={quizScore}
+  emotion="happy"
+  distracted={idleTime > 10}
+  speaking={false}
+/>
       <div
   style={{
     background: "white",
@@ -224,7 +233,9 @@ const simulateReReading = () => {
   <AttentionScore
   score={attentionScore}
 />
+<AdaptiveDifficulty quizScore={quizScore} />
 <VoiceTutor />
+<ChatTutor />
 </div>
   )
 }
