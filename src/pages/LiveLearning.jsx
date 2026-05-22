@@ -1,3 +1,4 @@
+import SmartReadingMode from "../components/SmartReadingMode";
 import AdaptiveDifficulty from "../components/AdaptiveDifficulty";
 import ChatTutor from "../components/ChatTutor";
 import LiveStatusBadge from "../components/LiveStatusBadge";
@@ -234,6 +235,7 @@ const simulateReReading = () => {
   score={attentionScore}
 />
 <AdaptiveDifficulty quizScore={quizScore} />
+<SmartReadingMode />
 <VoiceTutor />
 <ChatTutor />
 </div>
