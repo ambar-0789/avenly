@@ -1,0 +1,203 @@
+.step-indicator-bar {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  padding: 20px;
+  position: relative;
+}
+
+/* Progress Track */
+.step-progress-track {
+  position: relative;
+  height: 6px;
+  margin-bottom: 32px;
+  border-radius: 3px;
+}
+
+.step-progress-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: #e8e8e8;
+  border-radius: 3px;
+}
+
+.step-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--accent-color, #f08080);
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Step Circles */
+.step-circles {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.step-circle-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2.5px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.step-circle.completed {
+  background: var(--accent-color, #f08080);
+  color: white;
+  border-color: var(--accent-color, #f08080);
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.step-circle.active {
+  background: white;
+  color: var(--accent-color, #f08080);
+  border-color: var(--accent-color, #f08080);
+  box-shadow: 0 0 0 4px rgba(240, 128, 128, 0.15), 0 4px 16px rgba(240, 128, 128, 0.25);
+  transform: scale(1.15);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.step-circle.upcoming {
+  background: #f5f5f5;
+  color: #bbb;
+  border-color: #e0e0e0;
+}
+
+.step-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: slideIn 0.3s ease;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Step Labels */
+.step-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-align: center;
+  margin-top: 8px;
+  max-width: 80px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.step-label.active {
+  color: var(--accent-color, #f08080);
+  opacity: 1;
+  font-weight: 700;
+}
+
+/* Step Info */
+.step-info {
+  text-align: center;
+  padding: 16px;
+  background: rgba(240, 128, 128, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(240, 128, 128, 0.1);
+}
+
+.step-current {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.step-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-color, #f08080);
+}
+
+/* Animations */
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(240, 128, 128, 0.15), 0 4px 16px rgba(240, 128, 128, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(240, 128, 128, 0.05), 0 4px 16px rgba(240, 128, 128, 0.3);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .step-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .step-circle.active {
+    transform: scale(1.1);
+  }
+
+  .step-label {
+    font-size: 9px;
+    max-width: 60px;
+  }
+
+  .step-name {
+    font-size: 14px;
+  }
+}

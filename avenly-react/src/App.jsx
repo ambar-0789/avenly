@@ -13,7 +13,9 @@ import TeacherProfile from './pages/TeacherProfile'
 import GuardianProfile from './pages/GuardianProfile'
 import SubjectSelect from './pages/SubjectSelect'
 import MathsGames from './pages/MathsGames'
+import EnglishGames from './pages/EnglishGames'
 import { StarQuestRoutes } from './games/star-quest/StarQuestRoutes'
+import { WordWoodsRoutes } from './games/word-woods/WordWoodsRoutes'
 
 export default function App() {
   return (
@@ -30,8 +32,8 @@ export default function App() {
 
       <Route path="/student/subjects" element={<SubjectSelect />} />
       <Route path="/student/subjects/maths" element={<MathsGames />} />
+      <Route path="/student/subjects/english" element={<EnglishGames />} />
       <Route path="/games/star-quest/*" element={<StarQuestRoutes />} />
-
 
       {/* <Route path="/live" element={<LiveLearning />} /> */}
 
@@ -47,6 +49,8 @@ export default function App() {
 />
 
       {/* FALLBACK */}
+
+      <Route path="/games/word-woods/*" element={<WordWoodsRoutes />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

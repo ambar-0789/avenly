@@ -1,4 +1,4 @@
-import { FlaskConical, Landmark, Calculator } from 'lucide-react'
+import { FlaskConical, Landmark, Calculator, BookOpen } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import styles from './LearningPath.module.css'
 
@@ -9,6 +9,14 @@ const subjects = [
     note: 'Fractions, numbers, puzzles',
     icon: Calculator,
     path: '/student/subjects/maths',
+    enabled: true,
+  },
+  {
+    id: 'english',
+    title: 'English',
+    note: 'Words that build Worlds',
+    icon: BookOpen,
+    path: '/student/subjects/english',
     enabled: true,
   },
   {
