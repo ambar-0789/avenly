@@ -12,6 +12,7 @@ import GuardianProfile from './pages/GuardianProfile'
 import ParentDashboard from './pages/ParentDashboard'
 import SubjectSelect from './pages/SubjectSelect'
 import MathsGames from './pages/MathsGames'
+import GameSelection from './pages/GameSelection'
 import { StarQuestRoutes } from './games/star-quest/StarQuestRoutes'
 
 export default function App() {
@@ -33,6 +34,8 @@ export default function App() {
         />
       <Route path="/student/subjects" element={<SubjectSelect />} />
       <Route path="/student/subjects/maths" element={<MathsGames />} />
+      <Route path="/games/select" element={<GameSelection />} />
+      <Route path="/games/word-woods/*" element={<div>WordWoods Game</div>} />
       <Route path="/games/star-quest/*" element={<StarQuestRoutes />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

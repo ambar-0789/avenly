@@ -2,15 +2,15 @@
 
 /* ── VARIABLES ───────────────────────────────────────────── */
 :root {
-  --bg:            #05050A;
-  --bg-card:       rgba(20, 20, 32, 0.65);
-  --bg-shelf:      rgba(15, 15, 22, 0.75);
-  --gold:          #00E5FF;
-  --amber:         #40C4FF;
-  --cream:         #F0F4F8;
-  --muted:         #8A95A5;
-  --vowel:         #B388FF;
-  --consonant:     #00E5FF;
+  --bg:            #fce9e9;
+  --bg-card:       rgba(250, 217, 217, 0.8);
+  --bg-shelf:      rgba(245, 200, 160, 0.4);
+  --gold:          #f08080;
+  --amber:         #e86868;
+  --cream:         #1a1a1a;
+  --muted:         #888;
+  --vowel:         #d45555;
+  --consonant:     #f08080;
   --success:       #00E676;
   --error:         #FF1744;
   --fh:            'Space Grotesk', sans-serif;

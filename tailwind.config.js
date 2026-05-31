@@ -8,11 +8,11 @@ export default {
     extend: {
       colors: {
         game: {
-          primary: "#00f2ff",
-          secondary: "#7c3aed",
-          accent: "#f472b6",
-          background: "#050518",
-          surface: "rgba(255, 255, 255, 0.08)",
+          primary: "#f08080",
+          secondary: "#e86868",
+          accent: "#d45555",
+          background: "#fce9e9",
+          surface: "rgba(240, 128, 128, 0.12)",
         }
       },
       animation: {
@@ -21,8 +21,8 @@ export default {
       },
       keyframes: {
         glow: {
-          '0%': { boxShadow: '0 0 5px #00f2ff, 0 0 10px #00f2ff' },
-          '100%': { boxShadow: '0 0 20px #00f2ff, 0 0 40px #00f2ff' },
+          '0%': { boxShadow: '0 0 5px #f08080, 0 0 10px #f08080' },
+          '100%': { boxShadow: '0 0 20px #f08080, 0 0 40px #f08080' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },

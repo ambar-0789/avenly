@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './StudentProfile.module.css'
+import { StepIndicatorBar } from '../components/ui/StepIndicatorBar'
 import guardianAvatar from '/assets/confused_parent.png'
 import { UserCircle2 } from 'lucide-react'
 
@@ -18,6 +19,9 @@ const SUPPORT_AREAS = [
 
 export default function GuardianProfile() {
   const navigate = useNavigate()
+  const [currentStep, setCurrentStep] = useState(1)
+  const steps = ['Personal', 'Student Info', 'Preferences', 'Support Areas']
+  
   const [name, setName] = useState('')
   const [relationship, setRelationship] = useState(null)
   const [studentName, setStudentName] = useState('')
@@ -41,7 +45,18 @@ export default function GuardianProfile() {
     <div className={styles.pageWrapper}>
       <div className={styles.scallop}></div>
       <div className={styles.page}>
-<div className={styles.header}>
+        
+        {/* Step Indicator */}
+        <div className={styles.stepIndicatorWrapper}>
+          <StepIndicatorBar 
+            currentStep={currentStep} 
+            totalSteps={steps.length}
+            steps={steps}
+            accentColor="#f08080"
+          />
+        </div>
+
+        <div className={styles.header}>
 
   <button
     type="button"

@@ -4,14 +4,17 @@
 :root {
   --bg-top: #f08080;
   --bg-bot: #f9c0c0;
-  --card-bg: rgba(255,235,235,0.72);
+  --card-bg: rgba(255, 255, 255, 0.95);
   --btn: #e86868;
   --btn-hover: #d45555;
-  --text: #2c1a1a;
-  --placeholder: #b88080;
-  --input-bg: #fff5f5;
-  --input-border: rgba(220,140,140,0.4);
-  --error: #c0392b;
+  --text: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-tertiary: #666666;
+  --placeholder: #999999;
+  --input-bg: #f5f5f5;
+  --input-border: #d0d0d0;
+  --error: #dc3545;
+  --success: #28a745;
 }
 
 .page {
@@ -82,17 +85,22 @@
   font-family: 'Lexend', sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--text);
+  color: #1a1a1a;
   letter-spacing: -0.5px;
 }
 
 .nav-link {
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--text);
+  color: #1a1a1a;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #d45555;
 }
 
 .main {
@@ -104,15 +112,15 @@
 
 .card {
   background: var(--card-bg);
-  border-radius: 20px;
-  padding: 32px 28px;
+  border-radius: 24px;
+  padding: 40px 32px;
   width: 100%;
   max-width: 580px;
   display: flex;
   gap: 28px;
   align-items: flex-start;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 24px rgba(180,60,60,0.10);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .card-left {
@@ -122,75 +130,107 @@
 
 .heading {
   font-family: 'Lexend', sans-serif;
-  font-size: 2.2rem;
+  font-size: 2rem;
   font-weight: 800;
-  color: var(--text);
-  line-height: 1.1;
+  color: #1a1a1a;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
 }
 
 .sub {
-  font-size: 0.9rem;
-  color: #7a4444;
-  margin-top: 6px;
-  line-height: 1.4;
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  margin-top: 8px;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .card-right {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .field-label {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  color: #7a4444;
-  margin-bottom: 2px;
+  color: #333333;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .input {
   width: 100%;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-radius: 10px;
-  border: 1.5px solid var(--input-border);
+  border: 2px solid var(--input-border);
   background: var(--input-bg);
   font-family: 'Lexend', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--text);
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.3s ease;
 }
 
-.input::placeholder { color: var(--placeholder); }
+.input::placeholder { 
+  color: #999999;
+  font-weight: 500;
+}
 
 .input:focus {
-  border-color: #e06060;
-  background: #fff;
+  border-color: #e86868;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(232, 104, 104, 0.1);
 }
 
 .btn {
   width: 100%;
-  padding: 12px;
+  padding: 14px 20px;
   border: none;
-  border-radius: 10px;
-  background: var(--btn);
-  color: #fff;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e86868 0%, #d45555 100%);
+  color: white;
   font-family: 'Lexend', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 4px;
-  transition: background 0.18s, transform 0.15s;
+  margin-top: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(232, 104, 104, 0.3);
+  letter-spacing: 0.3px;
 }
 
-.btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
+.btn:hover { 
+  background: linear-gradient(135deg, #d45555 0%, #c74444 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(232, 104, 104, 0.4);
+}
+
+.btn:active { 
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(232, 104, 104, 0.3);
+}
+
+.btn:disabled {
+  background: #cccccc;
+  box-shadow: none;
+  cursor: not-allowed;
+}
 
 .error {
-  font-size: 0.8rem;
-  color: var(--error);
-  min-height: 18px;
+  font-size: 0.85rem;
+  color: #dc3545;
+  min-height: 20px;
+  font-weight: 600;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
 }
 
 .scallop {
@@ -209,7 +249,12 @@
 }
 
 @media (max-width: 500px) {
-  .card { flex-direction: column; gap: 16px; padding: 24px 20px; }
+  .card { 
+    flex-direction: column; 
+    gap: 16px; 
+    padding: 28px 20px; 
+  }
   .card-left { flex: unset; padding-top: 0; }
-  .heading { font-size: 1.8rem; }
+  .heading { font-size: 1.6rem; }
+  .main { min-height: 60vh; }
 }

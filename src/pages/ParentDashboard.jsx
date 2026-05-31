@@ -1,6 +1,7 @@
 import AIRecommendations from "../components/AIRecommendations";
 import ParentAnalytics from "../components/ParentAnalytics";
 import BlobMini from "../components/BlobMini";
+import { ProfileProgressCards } from "../components/ui/ProfileProgressCards";
 import { Link } from "react-router-dom";
 import {
   Brain,
@@ -61,6 +62,18 @@ export default function ParentDashboard() {
           <div className="w-20 h-20 rounded-3xl bg-[#ffdede] flex items-center justify-center">
             <Users size={34} className="text-pink-500" />
           </div>
+        </div>
+
+        {/* Profile Progress */}
+        <div className="mt-8 mb-8">
+          <ProfileProgressCards 
+            userName="Alex (Your Child)"
+            completedSteps={[1, 2, 3]}
+            totalSteps={4}
+            stepLabels={['Personal Info', 'Learning Style', 'Preferences', 'Subjects']}
+            accentColor="#f08080"
+            variant="parent"
+          />
         </div>
 
         {/* STATS */}

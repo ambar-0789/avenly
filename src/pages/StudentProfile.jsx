@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './StudentProfile.module.css'
+import { StepIndicatorBar } from '../components/ui/StepIndicatorBar'
 import studentBoy from "/assets/student_boy.png";
 function toggle(current, value) { return current === value ? null : value }
 function multiToggle(arr, value) { return arr.includes(value) ? arr.filter(v => v !== value) : [...arr, value] }
@@ -17,6 +18,9 @@ const SUBJECTS = [
 
 export default function StudentProfile() {
   const navigate = useNavigate()
+  const [currentStep, setCurrentStep] = useState(1)
+  const steps = ['Personal', 'Learning Style', 'Preferences', 'Subjects']
+  
   const [name, setName] = useState('')
   const [nickname, setNickname] = useState('')
   const [birthday, setBirthday] = useState('')
@@ -33,7 +37,7 @@ export default function StudentProfile() {
   function startJourney() {
     const data = { name, nickname, birthday, grade, gender, learnStyle, attention, pace, visual, font, sensitive, subjects }
     sessionStorage.setItem('av_student_profile', JSON.stringify(data))
-    navigate('/student/subjects')
+    navigate('/games/select')
   }
 
   const opt = (cur, val, setter, label, iconNode) => (
@@ -54,6 +58,16 @@ export default function StudentProfile() {
     <div className={styles.pageWrapper}>
       <div className={styles.scallop}></div>
       <div className={styles.page}>
+        
+        {/* Step Indicator */}
+        <div className={styles.stepIndicatorWrapper}>
+          <StepIndicatorBar 
+            currentStep={currentStep} 
+            totalSteps={steps.length}
+            steps={steps}
+            accentColor="#f08080"
+          />
+        </div>
 
         {/* Header */}
         <div className={styles.header}>
