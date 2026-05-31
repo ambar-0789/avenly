@@ -7,6 +7,8 @@ import SetPassword from './pages/SetPassword'
 import Login from './pages/Login'
 import ProfileCreate from './pages/ProfileCreate'
 import StudentProfile from './pages/StudentProfile'
+import ParentDashboard from './pages/ParentDashboard'
+import StudentDashboard from './pages/StudentDashboard'
 import TeacherProfile from './pages/TeacherProfile'
 import GuardianProfile from './pages/GuardianProfile'
 import SubjectSelect from './pages/SubjectSelect'
@@ -31,7 +33,7 @@ export default function App() {
       <Route path="/games/star-quest/*" element={<StarQuestRoutes />} />
 
 
-      <Route path="/live" element={<LiveLearning />} />
+      {/* <Route path="/live" element={<LiveLearning />} /> */}
 
       {/* NEW DASHBOARD ROUTE */}
       <Route
