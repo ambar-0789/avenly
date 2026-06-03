@@ -62,14 +62,14 @@ export function TopNav({ onHome, onInstructions, centerLabel }) {
   return (
     <div className="top-nav">
       <button className="nav-btn" onClick={onHome}>
-        🏠 Home
+        Home
       </button>
       <span className="nav-center">
         {centerLabel || '🚀 Cosmic Words'}
       </span>
       {onInstructions && (
         <button className="nav-btn" onClick={onInstructions}>
-          📖 Help
+          Help
         </button>
       )}
     </div>
@@ -87,19 +87,19 @@ export function InstructionsModal({ onClose }) {
         <div className="modal-title">📖 How to Play</div>
         <div className="modal-body">
           <ul style={{ paddingLeft: 16 }}>
-            <li>🚀 <b>Pick a galaxy</b> to start your mission.</li>
-            <li>☄️ <b>Click space crystals</b> in the right order to spell a word.</li>
-            <li>🔴 <b>Magenta crystals</b> = vowel sounds (a, e, i, o, u).</li>
-            <li>🔵 <b>Cyan crystals</b> = consonant sounds.</li>
-            <li>✨ Click to <b>Power the Engine</b> and add your chosen sound.</li>
-            <li>💡 Need help? Astro-bot will give you a <b>hint</b> at the top.</li>
-            <li>🏅 Complete a level to earn a <b>Space Badge!</b></li>
+            <li>- <b>Pick a galaxy</b> to start your mission.</li>
+            <li>- <b>Click space crystals</b> in the right order to spell a word.</li>
+            <li>- <b>Magenta crystals</b> = vowel sounds (a, e, i, o, u).</li>
+            <li>- <b>Cyan crystals</b> = consonant sounds.</li>
+            <li>- Click to <b>Power the Engine</b> and add your chosen sound.</li>
+            <li> Need help? Astro-bot will give you a <b>hint</b> at the top.</li>
+            <li> Complete a level to earn a <b>Space Badge!</b></li>
           </ul>
         </div>
         <div className="spacer-md" />
         <div className="text-center">
           <button className="btn btn-primary" onClick={onClose}>
-            Liftoff! 🚀
+            Liftoff! 
           </button>
         </div>
       </div>

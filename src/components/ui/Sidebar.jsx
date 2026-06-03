@@ -7,19 +7,19 @@ export const Sidebar = ({ role = 'student' }) => {
   const navigate = useNavigate();
   
   const studentLinks = [
-    { to: '/dashboard/student', label: 'My Dashboard', icon: LayoutDashboard },
+    { to: '/student/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
     { to: '/student/subjects', label: 'My Lessons', icon: BookOpen },
     { to: '/games/star-quest', label: 'Star Quest', icon: Gamepad2 },
     { to: '/profile/student', label: 'My Profile', icon: Settings },
   ];
 
   const teacherLinks = [
-    { to: '/dashboard/teacher', label: 'Overview', icon: LayoutDashboard },
+    { to: '/teacher/dashboard', label: 'Overview', icon: LayoutDashboard },
     { to: '/profile/teacher', label: 'Class Settings', icon: Settings },
   ];
 
   const guardianLinks = [
-    { to: '/dashboard/guardian', label: 'Child Progress', icon: LayoutDashboard },
+    { to: '/guardian/dashboard', label: 'Child Progress', icon: LayoutDashboard },
     { to: '/profile/guardian', label: 'Oversight Profile', icon: Settings },
   ];
 
@@ -36,8 +36,8 @@ export const Sidebar = ({ role = 'student' }) => {
 
   return (
     <aside className="w-64 bg-white dark:bg-zinc-950 border-r border-calm-border/20 flex flex-col h-[calc(100vh-80px)] sticky top-[80px]">
-      <div className="flex-1 py-6 px-4 space-y-2">
-        {links.map((link) => {
+<div className="flex flex-col flex-1 py-6 px-4 gap-2">
+          {links.map((link) => {
           const Icon = link.icon;
           return (
             <NavLink

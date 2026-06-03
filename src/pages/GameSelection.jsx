@@ -5,7 +5,7 @@ import styles from './GameSelection.module.css';
 const games = [
   {
     id: 'word-woods',
-    title: 'Word Woods',
+    title: 'Word Woods Game',
     description: 'Master spelling and vocabulary through enchanted potion-mixing puzzles',
     icon: BookOpen,
     color: '#8B6F47',

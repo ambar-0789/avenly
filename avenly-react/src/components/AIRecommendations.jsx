@@ -63,4 +63,4 @@ export default function AIRecommendations() {
       </div>
     </div>
   );
-}
+}   

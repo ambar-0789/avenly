@@ -1,6 +1,7 @@
-import { Blocks, Crosshair, ArrowLeft } from 'lucide-react'
+import { Blocks, Crosshair, UserCircle2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import styles from './LearningPath.module.css'
+import { Navbar } from '../components/ui/Navbar'
 
 const games = [
   {
@@ -22,10 +23,10 @@ export default function MathsGames() {
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <section className={styles.shell}>
-        <button type="button" className={styles.backButton} onClick={() => navigate('/student/subjects')}>
-          <ArrowLeft size={18} />
-          Subjects
+        <button type="button" className={styles.dashboardButton} onClick={() => navigate('/student/dashboard')}>
+          <UserCircle2 size={28} strokeWidth={2.3} />
         </button>
 
         <div className={styles.header}>

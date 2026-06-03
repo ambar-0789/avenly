@@ -2,6 +2,7 @@ import { FlaskConical, Landmark, Calculator, BookOpen } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import styles from './LearningPath.module.css'
 import { UserCircle2 } from 'lucide-react'
+import { Navbar } from '../components/ui/Navbar'
 const subjects = [
   {
     id: 'maths',
@@ -42,6 +43,7 @@ export default function SubjectSelect() {
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <section className={styles.shell}>
         <button
   type="button"
