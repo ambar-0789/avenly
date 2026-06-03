@@ -1,10 +1,11 @@
-import { Trees, ArrowLeft } from 'lucide-react'
+import { Trees, UserCircle2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import styles from './LearningPath.module.css'
+import { Navbar } from '../components/ui/Navbar'
 
 const games = [
   {
-    title: 'Word Woods',
+    title: 'Word Woods Game',
     note:  'Spell words by mixing magical potions.',
     icon:  Trees,
     path:  '/games/word-woods',
@@ -16,14 +17,14 @@ export default function EnglishGames() {
 
   return (
     <main className={styles.page}>
+      <Navbar />
       <section className={styles.shell}>
         <button
           type="button"
-          className={styles.backButton}
-          onClick={() => navigate('/student/subjects')}
+          className={styles.dashboardButton}
+          onClick={() => navigate('/student/dashboard')}
         >
-          <ArrowLeft size={18} />
-          Subjects
+          <UserCircle2 size={28} strokeWidth={2.3} />
         </button>
 
         <div className={styles.header}>
@@ -46,7 +47,7 @@ export default function EnglishGames() {
                 </span>
                 <span className={styles.cardTitle}>{game.title}</span>
                 <span className={styles.cardNote}>{game.note}</span>
-                <span className={styles.playLabel}>Start Word Woods</span>
+                <span className={styles.playLabel}>Start Word Woods Game</span>
               </button>
             )
           })}

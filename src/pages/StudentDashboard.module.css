@@ -1,13 +1,43 @@
 .dashboard {
-  min-height: 100vh;
   display: flex;
-  background: linear-gradient(to bottom right, #fafbfc, #f7f9fc, #f5f8fa);
-  color: #0f172a;
+  min-height: 100vh;
+}
+
+.navbar {
+  width: 260px;
+  flex-shrink: 0;
 }
 
 .mainContent {
   flex: 1;
-  overflow-y: auto;
+}
+
+.subjectSelectButton {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: #6366f1;
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.subjectSelectButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
 }
 
 .contentWrapper {

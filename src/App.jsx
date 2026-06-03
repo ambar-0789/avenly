@@ -12,8 +12,11 @@ import GuardianProfile from './pages/GuardianProfile'
 import ParentDashboard from './pages/ParentDashboard'
 import SubjectSelect from './pages/SubjectSelect'
 import MathsGames from './pages/MathsGames'
+import EnglishGames from './pages/EnglishGames'
 import GameSelection from './pages/GameSelection'
+import StudentDashboard from './pages/StudentDashboard'
 import { StarQuestRoutes } from './games/star-quest/StarQuestRoutes'
+import { WordWoodsRoutes } from './games/word-woods/WordWoodsRoutes'
 
 export default function App() {
   return (
@@ -28,14 +31,13 @@ export default function App() {
       <Route path="/profile/teacher" element={<TeacherProfile />} />
       <Route path="/profile/guardian" element={<GuardianProfile />} />
       <Route path="/guardian/dashboard" element={<ParentDashboard />} />
-<Route
-          path="/teacher/dashboard"
-          element={<TeacherMonitoringDashboard />}
-        />
+      <Route path="/teacher/dashboard" element={<TeacherMonitoringDashboard />} />
+      <Route path="/student/dashboard" element={<StudentDashboard />} />
       <Route path="/student/subjects" element={<SubjectSelect />} />
       <Route path="/student/subjects/maths" element={<MathsGames />} />
+      <Route path="/student/subjects/english" element={<EnglishGames />} />
       <Route path="/games/select" element={<GameSelection />} />
-      <Route path="/games/word-woods/*" element={<div>WordWoods Game</div>} />
+      <Route path="/games/word-woods/*" element={<WordWoodsRoutes />} />
       <Route path="/games/star-quest/*" element={<StarQuestRoutes />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

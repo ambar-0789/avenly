@@ -17,7 +17,7 @@ export const Navbar = () => {
   } = useAccessibility();
 
   const role = sessionStorage.getItem('av_role');
-  const dashboardPath = role ? `/dashboard/${role}` : null;
+  const dashboardPath = role ? `/${role}/dashboard` : null;
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-calm-border/30 px-6 py-4">

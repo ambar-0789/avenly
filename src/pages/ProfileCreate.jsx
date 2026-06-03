@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Navbar } from '../components/ui/Navbar';
 import { SelectionCard } from '../components/ui/SelectionCard';
 import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
 import { Compass, GraduationCap, Users } from 'lucide-react';
+import styles from './ProfileCreate.module.css';
 
 const roles = [
   {
@@ -13,7 +13,7 @@ const roles = [
     desc: 'Enter your personal basecamp to start mathematical games & focus missions.',
     icon: Compass,
     svg: (
-      <svg className="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg">
+      <svg className={styles.roleSvg} viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="98" cy="136" rx="76" ry="62" fill="#f08080" opacity="0.35"/>
         <rect x="36" y="150" width="124" height="60" rx="20" fill="#d4a870"/>
         <rect x="36" y="157" width="124" height="8" rx="3" fill="#c49060" opacity="0.5"/>
@@ -44,7 +44,7 @@ const roles = [
     desc: 'Monitor live engagement paths, gaze tracking metrics, and AI recommendations.',
     icon: GraduationCap,
     svg: (
-      <svg className="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg">
+      <svg className={styles.roleSvg} viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg">
         <rect x="30" y="148" width="136" height="60" rx="20" fill="#1a1a1a"/>
         <polygon points="76,148 98,180 120,148" fill="#f5f5f5"/>
         <rect x="80" y="132" width="36" height="20" rx="12" fill="#f5c8a0"/>
@@ -72,7 +72,7 @@ const roles = [
     desc: 'Verify visual wellness, review streaks, and follow home coaching exercises.',
     icon: Users,
     svg: (
-      <svg className="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg">
+      <svg className={styles.roleSvg} viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="148" cy="118" rx="56" ry="72" fill="#f08080" opacity="0.28"/>
         <rect x="32" y="148" width="132" height="60" rx="20" fill="#f5f5f5"/>
         <circle cx="98" cy="152" r="9" fill="#e86868"/>
@@ -113,16 +113,19 @@ export default function ProfileCreate() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-calm-bg-top to-calm-bg-bot">
-      <Navbar />
+    <div className={styles.wrapper}>
+      <div className={styles.scallop} aria-hidden="true" />
 
-      <main className="max-w-6xl mx-auto px-6 py-12 flex flex-col items-center justify-center min-h-[calc(100vh-140px)]">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold text-calm-text tracking-tight">Who's Learning Today?</h1>
-          <p className="text-sm text-calm-muted mt-2">Select a workspace profile to begin your session</p>
+      <div className={styles.page}>
+        <Navbar />
+
+      <main className={styles.mainContent}>
+        <div className={styles.header}>
+          <h1 className={styles.title}>Who&apos;s Learning Today?</h1>
+          <p className={styles.sub}>Select a workspace profile to begin your session</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+        <div className={styles.cards}>
           {roles.map((r) => {
             const isSelected = active === r.id;
             return (
@@ -133,9 +136,9 @@ export default function ProfileCreate() {
                 title={r.label}
                 subtitle={r.desc}
                 icon={r.icon}
-                className="bg-white flex flex-col"
+                className={`${styles.card}${isSelected ? ` ${styles.selected}` : ''}`}
               >
-                <div className="mt-4 p-4 bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100">
+                <div className={styles.avatar}>
                   {r.svg}
                 </div>
               </SelectionCard>
@@ -143,18 +146,19 @@ export default function ProfileCreate() {
           })}
         </div>
 
-        <div className="mt-10">
+        <div className={styles.ctaWrap}>
           <Button
             onClick={handleContinue}
             disabled={!active}
             variant="primary"
             size="lg"
-            className="w-56 py-4 shadow-md"
+            className={styles['btn-continue']}
           >
             Continue
           </Button>
         </div>
       </main>
+      </div>
     </div>
   );
 }
